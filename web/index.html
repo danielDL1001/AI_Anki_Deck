@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Anki Deck</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="3" y="3" width="42" height="42" rx="10" fill="#1f2a37" stroke="#4ade80" stroke-width="2"/>
+          <path d="M14 16h8v8h-8zM26 16h8v8h-8zM14 26h8v8h-8zM26 26h8v8h-8z" fill="#4ade80" opacity=".9"/>
+        </svg>
+        <div>
+          <h1>AI Anki Deck</h1>
+          <p>Crie e exporte baralhos do Anki pela hierarquia <code>::</code></p>
+        </div>
+      </div>
+
+      <div class="connection">
+        <label class="field">
+          <span>AnkiConnect</span>
+          <input id="url" type="text" value="http://127.0.0.1:8765" spellcheck="false" autocomplete="off">
+        </label>
+        <label class="field small">
+          <span>Timeout (s)</span>
+          <input id="timeout" type="text" value="5" inputmode="decimal">
+        </label>
+        <button id="test" class="btn" type="button">Testar</button>
+        <span id="connection-status" class="pill neutral">Desconectado</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="import" aria-selected="true">Importar</button>
+      <button class="tab" role="tab" data-tab="export" aria-selected="false">Exportar</button>
+    </nav>
+
+    <main>
+      <section id="panel-import" class="panel active" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Criar decks</h2>
+            <p>Um deck por linha. Os decks pai são criados automaticamente.</p>
+          </div>
+          <span id="import-count" class="pill neutral">0 linhas</span>
+        </div>
+
+        <textarea id="import-text" class="editor" spellcheck="false"
+          placeholder="Deck::Subdeck&#10;Deck::Subdeck::Deckfolha&#10;Python::01. Fundamentos&#10;Python::01. Fundamentos::Sintaxe"></textarea>
+
+        <div class="actions">
+          <button id="import-create" class="btn primary" type="button">Criar decks</button>
+          <button id="import-file" class="btn" type="button">Carregar .txt</button>
+          <input id="import-file-input" type="file" accept=".txt,text/plain" hidden>
+          <button id="import-clear" class="btn ghost" type="button">Limpar</button>
+          <span id="import-status" class="status">Pronto.</span>
+        </div>
+
+        <div id="import-summary" class="summary hidden">
+          <span class="chip">Informados <b id="sum-informados">0</b></span>
+          <span class="chip">Criados <b id="sum-criados">0</b></span>
+          <span class="chip">Já existentes <b id="sum-existentes">0</b></span>
+          <span class="chip error">Erros <b id="sum-erros">0</b></span>
+        </div>
+
+        <div class="log-wrap">
+          <div class="log-head">Log</div>
+          <pre id="import-log" class="log"></pre>
+        </div>
+      </section>
+
+      <section id="panel-export" class="panel" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Exportar lista de decks</h2>
+            <p>Copie o texto ou baixe o arquivo <code>.txt</code>, um deck por linha.</p>
+          </div>
+          <span id="export-count" class="pill neutral">0 decks</span>
+        </div>
+
+        <div class="filter-row">
+          <div class="choice">
+            <label class="radio">
+              <input type="radio" name="mode" value="all" checked>
+              <span>Exportar tudo</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="mode" value="filter">
+              <span>Filtrar</span>
+            </label>
+          </div>
+          <input id="export-filter" class="filter-input" type="text" disabled
+            placeholder="Python" spellcheck="false" autocomplete="off">
+          <button id="export-run" class="btn primary" type="button">Gerar lista</button>
+        </div>
+        <p class="hint">O filtro pega o deck informado e todos os subdecks dele. Exemplo: <code>Python</code> inclui <code>Python::Subdeck</code>.</p>
+
+        <textarea id="export-text" class="editor output" readonly spellcheck="false"
+          placeholder="A lista aparece aqui."></textarea>
+
+        <div class="actions">
+          <button id="export-copy" class="btn" type="button" disabled>Copiar</button>
+          <button id="export-download" class="btn" type="button" disabled>Baixar .txt</button>
+          <span id="export-status" class="status">Pronto.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      O Anki precisa estar aberto, com o add-on AnkiConnect. Nada é apagado ou renomeado.
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
