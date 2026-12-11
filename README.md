@@ -64,7 +64,7 @@ docker compose up
 
 Depois abra `http://localhost:8000`.
 
-No Windows também há dois atalhos: `Instalar.bat` (uma vez) e `Iniciar.bat` (para usar). No Linux e no macOS use `./instalar.sh` e `./iniciar.sh`.
+No Windows também há dois atalhos: `Instalar.bat` (uma vez) e `Iniciar.bat` (para usar). No Linux e no macOS use `bash instalar.sh` e `bash iniciar.sh` (os arquivos `.sh` vêm sem permissão de execução).
 
 O Anki continua rodando fora do container. No **Linux**, para o container alcançar o AnkiConnect, abra `Ferramentas → Add-ons → AnkiConnect → Config` e mude `webBindAddress` para `0.0.0.0` (ou para o IP da ponte do Docker, geralmente `172.17.0.1`). Reinicie o Anki.
 
@@ -74,7 +74,7 @@ O Anki continua rodando fora do container. No **Linux**, para o container alcan�
 
 - **Baixar pronto**: na aba *Releases* do GitHub, quando houver versão publicada.
 - **Gerar pelo GitHub**: aba *Actions* → workflow **Build executables** → *Run workflow*. Os executáveis de Windows, Linux e macOS aparecem como artefatos. Uma tag `v1.0.0` publica uma Release.
-- **Gerar no seu PC**: `build_windows.bat` (Windows) ou `build_linux_mac.sh` (Linux/macOS). O resultado fica em `dist/`.
+- **Gerar no seu PC**: `build_windows.bat` (Windows) ou `bash build_linux_mac.sh` (Linux/macOS). O resultado fica em `dist/`.
 
 O executável usa o mesmo servidor local e abre a interface no navegador.
 
@@ -100,10 +100,10 @@ O Anki do Android (AnkiDroid) não tem AnkiConnect, então a conexão precisa se
    pkg install python git -y
    ```
 
-4. Baixe o projeto:
+4. Baixe o projeto (branch `develop`):
 
    ```bash
-   git clone https://github.com/danielDL1001/AI_Anki_Deck.git
+   git clone -b develop https://github.com/danielDL1001/AI_Anki_Deck.git
    cd AI_Anki_Deck
    ```
 
