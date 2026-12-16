@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+.venv
+.venv-build
+__pycache__
+*.pyc
+dist
+build
+*.spec
+tests
+LICENSE
